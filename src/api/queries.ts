@@ -1,0 +1,5 @@
+import { api, type Params } from './client';
+import type { EmployeeRes, WorkLocationRes, OrderRes } from './contracts';
+export async function allEmployees(signal?:AbortSignal):Promise<EmployeeRes[]> { const result:EmployeeRes[]=[];let page=0;let total=1;while(page<total){const data=await api.employees({active:true,page,size:20},signal);result.push(...data.content);total=data.totalPages;page++;}return result; }
+export async function allLocations(signal?:AbortSignal):Promise<WorkLocationRes[]> { const result:WorkLocationRes[]=[];let page=0;let total=1;while(page<total){const data=await api.locations({page,size:20},signal);result.push(...data.content);total=data.totalPages;page++;}return result; }
+export async function allOrders(params:Params,signal?:AbortSignal):Promise<OrderRes[]> { const result=new Map<string,OrderRes>();let page=0;let total=1;while(page<total){const data=await api.orders({...params,page,size:20},signal);for(const o of data.content)result.set(o.id,o);total=data.totalPages;page++;}return [...result.values()]; }

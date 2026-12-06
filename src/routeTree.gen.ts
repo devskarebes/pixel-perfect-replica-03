@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AuthorizationCodesRouteImport } from './routes/authorization-codes'
+import { Route as EmployeesRouteImport } from './routes/employees'
+import { Route as ManagementRouteImport } from './routes/management'
+import { Route as NewOrderRouteImport } from './routes/new-order'
+import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as UsersRouteImport } from './routes/users'
+import { Route as WorkLocationsRouteImport } from './routes/work-locations'
+import { Route as OrdersIdRouteImport } from './routes/orders_.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorizationCodesRoute = AuthorizationCodesRouteImport.update({
+  id: '/authorization-codes',
+  path: '/authorization-codes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmployeesRoute = EmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManagementRoute = ManagementRouteImport.update({
+  id: '/management',
+  path: '/management',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewOrderRoute = NewOrderRouteImport.update({
+  id: '/new-order',
+  path: '/new-order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersRoute = UsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkLocationsRoute = WorkLocationsRouteImport.update({
+  id: '/work-locations',
+  path: '/work-locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersIdRoute = OrdersIdRouteImport.update({
+  id: '/orders_/$id',
+  path: '/orders/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/authorization-codes': typeof AuthorizationCodesRoute
+  '/employees': typeof EmployeesRoute
+  '/management': typeof ManagementRoute
+  '/new-order': typeof NewOrderRoute
+  '/orders': typeof OrdersRoute
+  '/users': typeof UsersRoute
+  '/work-locations': typeof WorkLocationsRoute
+  '/orders/$id': typeof OrdersIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/authorization-codes': typeof AuthorizationCodesRoute
+  '/employees': typeof EmployeesRoute
+  '/management': typeof ManagementRoute
+  '/new-order': typeof NewOrderRoute
+  '/orders': typeof OrdersRoute
+  '/users': typeof UsersRoute
+  '/work-locations': typeof WorkLocationsRoute
+  '/orders/$id': typeof OrdersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/authorization-codes': typeof AuthorizationCodesRoute
+  '/employees': typeof EmployeesRoute
+  '/management': typeof ManagementRoute
+  '/new-order': typeof NewOrderRoute
+  '/orders': typeof OrdersRoute
+  '/users': typeof UsersRoute
+  '/work-locations': typeof WorkLocationsRoute
+  '/orders_/$id': typeof OrdersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/account'
+    | '/authorization-codes'
+    | '/employees'
+    | '/management'
+    | '/new-order'
+    | '/orders'
+    | '/users'
+    | '/work-locations'
+    | '/orders/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/account'
+    | '/authorization-codes'
+    | '/employees'
+    | '/management'
+    | '/new-order'
+    | '/orders'
+    | '/users'
+    | '/work-locations'
+    | '/orders/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/authorization-codes'
+    | '/employees'
+    | '/management'
+    | '/new-order'
+    | '/orders'
+    | '/users'
+    | '/work-locations'
+    | '/orders_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  AuthorizationCodesRoute: typeof AuthorizationCodesRoute
+  EmployeesRoute: typeof EmployeesRoute
+  ManagementRoute: typeof ManagementRoute
+  NewOrderRoute: typeof NewOrderRoute
+  OrdersRoute: typeof OrdersRoute
+  UsersRoute: typeof UsersRoute
+  WorkLocationsRoute: typeof WorkLocationsRoute
+  OrdersIdRoute: typeof OrdersIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authorization-codes': {
+      id: '/authorization-codes'
+      path: '/authorization-codes'
+      fullPath: '/authorization-codes'
+      preLoaderRoute: typeof AuthorizationCodesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/employees': {
+      id: '/employees'
+      path: '/employees'
+      fullPath: '/employees'
+      preLoaderRoute: typeof EmployeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/management': {
+      id: '/management'
+      path: '/management'
+      fullPath: '/management'
+      preLoaderRoute: typeof ManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-order': {
+      id: '/new-order'
+      path: '/new-order'
+      fullPath: '/new-order'
+      preLoaderRoute: typeof NewOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users': {
+      id: '/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof UsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work-locations': {
+      id: '/work-locations'
+      path: '/work-locations'
+      fullPath: '/work-locations'
+      preLoaderRoute: typeof WorkLocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders_/$id': {
+      id: '/orders_/$id'
+      path: '/orders/$id'
+      fullPath: '/orders/$id'
+      preLoaderRoute: typeof OrdersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  AuthorizationCodesRoute: AuthorizationCodesRoute,
+  EmployeesRoute: EmployeesRoute,
+  ManagementRoute: ManagementRoute,
+  NewOrderRoute: NewOrderRoute,
+  OrdersRoute: OrdersRoute,
+  UsersRoute: UsersRoute,
+  WorkLocationsRoute: WorkLocationsRoute,
+  OrdersIdRoute: OrdersIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
